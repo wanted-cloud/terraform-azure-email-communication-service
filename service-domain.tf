@@ -1,5 +1,5 @@
 resource "azurerm_email_communication_service_domain" "this" {
-  for_each = { for service in var.var.service_domains : service.name => service }
+  for_each = { for service in var.service_domains : service.name => service }
 
   name             = each.value.name
   email_service_id = azurerm_email_communication_service.this.id

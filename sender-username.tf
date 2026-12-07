@@ -1,7 +1,7 @@
 resource "azurerm_email_communication_service_domain_sender_username" "this" {
   for_each = {
-    for user in flatten({ for service in var.service_domains :
-      service.name => [
+    for user in flatten([for service in var.service_domains :
+      [
         for sender in service.sender_usernames : {
           domain_name                      = service.name
           sender_name                      = sender.name
@@ -10,7 +10,7 @@ resource "azurerm_email_communication_service_domain_sender_username" "this" {
           user_engagement_tracking_enabled = service.user_engagement_tracking_enabled
           tags                             = service.tags
         }
-    ] }) : "${user.domain_name}-${user.sender_name}" => user
+    ]]) : "${user.domain_name}-${user.sender_name}" => user
   }
   name                    = each.value.sender_name
   display_name            = each.value.display_name
